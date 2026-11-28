@@ -1,6 +1,6 @@
 # Minimal prompt: directory, git branch, time (right-aligned), prompt char
 # Modules not listed in `format` are never shown.
-format = "$fill\n$directory$git_branch $time$cmd_duration\n$character"
+format = "$fill\n$directory$git_branch ${custom.disk_space} $time$cmd_duration\n$character"
 # format = "$all"
 
 add_newline = true
@@ -39,4 +39,16 @@ format = "  took [$duration]($style)"
 show_milliseconds = true
 show_notifications = true
 min_time_to_notify = 20_000
+
+[custom.disk_space]
+command = """
+usage=$(df -h ~ | awk 'NR==2 {print $5}' | sed 's/%//')
+if [ "$usage" -ge 70 ]; then
+    echo "${usage}%"
+fi
+"""
+style = "bold red"
+format = "[$output]($style)"
+description = "Displays available disk space on ~"
+when = "true" # Always show
 
