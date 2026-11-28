@@ -17,7 +17,6 @@ alias ....='cd ../../..'
 alias .....='cd ../../../..'
 
 alias t2='tree -L 2'
-alias t3='tree -L 3'
 alias vim='nvim'
 alias nr='npm run'
 alias ni='npm install'
