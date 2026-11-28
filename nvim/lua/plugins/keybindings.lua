@@ -1,17 +1,13 @@
+-- Spacemacs-style `fd` escape chord via better-escape.nvim (avoids insert-mode lag on `f`)
+
+---@type LazySpec
 return {
-  "AstroNvim/astrocore",
-  ---@type AstroCoreOpts
+  "max397574/better-escape.nvim",
   opts = {
     mappings = {
-      n = {
-        ["fd"] = { "<Esc>", desc = "Escape" },
-      },
-      i = {
-        ["fd"] = { "<Esc>", desc = "Escape" },
-      },
-      v = {
-        ["fd"] = { "<Esc>", desc = "Escape" },
-      },
+      i = { f = { d = "<Esc>" } },
+      v = { f = { d = "<Esc>" } },
+      c = { f = { d = "<Esc>" } },
     },
   },
 }

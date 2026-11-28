@@ -1,3 +1,16 @@
+-- Work around uv's ~/.local/bin/python3 symlink breaking `python3 -m venv`
+-- (which Mason uses for PyPI packages like basedpyright and debugpy).
+local py3 = vim.fn.exepath "python3"
+if py3 ~= "" then
+  local real = (vim.uv or vim.loop).fs_realpath(py3)
+  if real and real:find("/uv/python/", 1, true) then
+    local real_bin = vim.fn.fnamemodify(real, ":h")
+    if vim.fn.executable(real_bin .. "/python3") == 1 and not vim.env.PATH:find(real_bin, 1, true) then
+      vim.env.PATH = real_bin .. ":" .. vim.env.PATH
+    end
+  end
+end
+
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
